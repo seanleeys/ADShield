@@ -1,6 +1,6 @@
 # ADShield
 
-Active Directory security auditor with a terminal UI. Runs 58 checks across 9 categories and produces JSON, CSV, and HTML reports.
+Active Directory security auditor with a terminal UI. Runs 57 checks across 9 categories and produces JSON, CSV, and HTML reports.
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-blue)
