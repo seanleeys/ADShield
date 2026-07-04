@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i 's/ | KRB-009 ms14_068//' /c/Users/Sean/.claude/projects/C--Users-Sean-Downloads-ADShield/memory/MEMORY.md)",
+      "Read(//c/Users/Sean/.claude/projects/C--Users-Sean-Downloads-ADShield/memory/**)",
+      "Bash(pip install -r requirements.txt -q)",
+      "Bash(python -c \":*)",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/Sean/Downloads/ADShield/**)",
+      "Bash(done)",
+      "Bash(python -c ' *)",
+      "Bash(python -W error::SyntaxWarning -c ' *)",
+      "Bash(pip install *)",
+      "Bash(python -c \"from adshield.core.ldap_client import LDAPClient; print\\('OK'\\)\")",
+      "Bash(python -c \"from adshield.modules.infrastructure.inf_007_missing_patches import run, INTEGRATED_SINCE, _is_integrated; print\\('import OK'\\); tests = [\\('KB4571694',20348,169,True\\),\\('KB5008380',20348,169,False\\),\\('KB5008380',20348,288,True\\),\\('KB5021131',20348,1310,False\\),\\('KB5021131',20348,1311,True\\),\\('KB4013389',17763,0,True\\),\\('KB4013389',14393,0,False\\),\\('KB5021131',26100,0,True\\),\\('KB3011780',14393,0,True\\)];  [print\\(f'  {kb} build={b}.{u}: integrated={_is_integrated\\(kb,b,u\\)}  expect={e}  {\\\\\"OK\\\\\" if _is_integrated\\(kb,b,u\\)==e else \\\\\"FAIL\\\\\"}'\\) for kb,b,u,e in tests]\")",
+      "Bash(python -c \"import adshield; print\\('Full package import: OK'\\)\")",
+      "Bash(python -c \"from adshield.ui.audit import AuditScreen; print\\('audit.py: OK'\\)\")",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Sean\\\\Downloads\\\\ADShield\\\\adshield\\\\modules\" -Recurse -Filter \"*.py\")",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Sort-Object)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Sean\\\\Downloads\\\\ADShield\\\\adshield\\\\modules\\\\kerberos\" -File)",
+      "Bash(Select-Object Name)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import sys; print\\(sys.stdin.buffer.read\\(\\).decode\\('utf-8'\\)\\)\")",
+      "Bash(Remove-Item \"C:\\\\Users\\\\Sean\\\\Downloads\\\\ADShield\\\\adshield\\\\modules\\\\kerberos\\\\krb_004_rc4_legacy_encryption.py.tmp\" -ErrorAction SilentlyContinue)",
+      "Bash(python -m py_compile adshield/modules/acl/acl_001_dangerous_permissions.py adshield/modules/acl/acl_002_adminsdholder.py adshield/modules/acl/acl_003_sid_history.py adshield/modules/acl/acl_004_shadow_credentials.py adshield/modules/acl/acl_005_foreign_security_principals.py adshield/modules/protocols/proto_001_protocol_security.py adshield/modules/protocols/proto_002_legacy_protocols.py adshield/modules/protocols/proto_003_pre_win2000_compat.py adshield/modules/protocols/proto_004_attack_surface.py adshield/modules/trusts/trust_001_domain_trusts.py adshield/modules/trusts/trust_002_trust_account_age.py)",
+      "Bash(python -c \"import adshield.modules; print\\('All modules import OK'\\)\")",
+      "Bash(python -m py_compile adshield/modules/accounts/acc_001_password_policy.py adshield/modules/accounts/acc_002_privileged_accounts.py adshield/modules/accounts/acc_003_account_hygiene.py adshield/modules/accounts/acc_004_service_accounts.py adshield/modules/accounts/acc_005_protected_admins.py adshield/modules/accounts/acc_006_passwords_in_descriptions.py adshield/modules/accounts/acc_007_ghost_spns.py)",
+      "Bash(python -c \"from adshield.ui.audit import AuditScreen; from adshield.ui.remediation import RemediationScreen, RemediationRunScreen; print\\('imports OK'\\)\")",
+      "Bash(xargs grep -l \"raw\\\\|execute\\\\|cursor\\\\|SQL\\\\|__import__\")",
+      "Bash(xargs grep -E \"\\(safe|mark_safe|autoescape|@require|permission|csrf\\)\")",
+      "Bash(xargs grep -l \"raw\\\\|\\\\.extra\\\\|\\\\.using\\\\|connection\\\\|cursor\")",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "WebSearch"
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADShield Report — {{ data.domain }}</title>
+<style>
+  :root {
+    --bg:       #0d1117;
+    --surface:  #161b22;
+    --border:   #30363d;
+    --text:     #e6edf3;
+    --muted:    #8b949e;
+    --accent:   #58a6ff;
+    --critical: #ff4444;
+    --high:     #ff7b00;
+    --medium:   #e3b341;
+    --low:      #3fb950;
+    --info:     #58a6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.6; }
+  a { color: var(--accent); }
+
+  /* ---- Layout ---- */
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+
+  /* ---- Header ---- */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 0; margin-bottom: 24px; }
+  header .container { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+  .meta { color: var(--muted); font-size: 12px; text-align: right; }
+
+  /* ---- Executive Summary cards ---- */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 6px; }
+  .card .value { font-size: 32px; font-weight: 700; }
+  .card.crit    .value { color: var(--critical); }
+  .card.high    .value { color: var(--high); }
+  .card.medium  .value { color: var(--medium); }
+  .card.low     .value { color: var(--low); }
+  .card.info    .value { color: var(--info); }
+
+  /* ---- Section headings ---- */
+  h2 { font-size: 16px; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin: 28px 0 16px; }
+
+  /* ---- Severity badge ---- */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .badge-Critical { background: rgba(255,68,68,.18);  color: var(--critical); }
+  .badge-High     { background: rgba(255,123,0,.18);  color: var(--high);     }
+  .badge-Medium   { background: rgba(227,179,65,.18); color: var(--medium);   }
+  .badge-Low      { background: rgba(63,185,80,.18);  color: var(--low);      }
+  .badge-Info     { background: rgba(88,166,255,.12); color: var(--info);     }
+
+  /* ---- Findings table ---- */
+  .findings-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  .findings-table th { background: var(--surface); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .findings-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .findings-table tr:last-child td { border-bottom: none; }
+  .findings-table tr:hover td { background: rgba(255,255,255,.03); }
+
+  /* ---- Finding detail cards ---- */
+  .finding-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+  .finding-card-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .finding-id { font-family: monospace; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+  .finding-title { font-weight: 600; flex: 1; }
+  .finding-body { padding: 12px 16px; }
+  .finding-body p { color: var(--muted); margin-bottom: 10px; white-space: pre-wrap; }
+  .finding-body .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 12px 0 4px; }
+  .affected-list { list-style: none; font-family: monospace; font-size: 12px; }
+  .affected-list li { padding: 2px 0; }
+  .affected-list li::before { content: "• "; color: var(--muted); }
+  .remediation { background: rgba(63,185,80,.08); border-left: 3px solid var(--low); padding: 10px 14px; border-radius: 0 4px 4px 0; color: var(--text); }
+  pre.ps-code { background: #0d1117; border: 1px solid var(--border); border-radius: 4px; padding: 12px; font-size: 12px; overflow-x: auto; color: #79c0ff; white-space: pre-wrap; margin-top: 4px; }
+  .refs { font-size: 12px; }
+  .refs a { color: var(--muted); }
+  .refs span { color: var(--muted); }
+
+  /* ---- Severity group headings in detail section ---- */
+  .sev-group-heading { font-size: 13px; font-weight: 600; padding: 6px 0; margin: 20px 0 10px;
+                        display: flex; align-items: center; gap: 8px; }
+  .sev-group-heading::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* ---- Footer ---- */
+  footer { margin-top: 40px; padding: 20px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">ADShield</div>
+    <div class="meta">
+      <strong>{{ data.domain }}</strong><br>
+      Generated: {{ generated_at }}<br>
+      Scan duration: {{ data.elapsed_seconds }}s
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Executive Summary -->
+  <h2>Executive Summary</h2>
+
+  {% if data.partial %}
+  <div style="background:rgba(227,179,65,.12);border:1px solid var(--medium);border-radius:6px;padding:12px 16px;margin-bottom:20px;color:var(--medium);font-size:13px;">
+    <strong>&#9888; Partial scan report</strong> — this report was exported before all checks completed.
+  </div>
+  {% endif %}
+
+  <div class="summary-grid">
+    <div class="card crit">
+      <div class="label">Critical</div>
+      <div class="value">{{ data.counts.Critical }}</div>
+    </div>
+    <div class="card high">
+      <div class="label">High</div>
+      <div class="value">{{ data.counts.High }}</div>
+    </div>
+    <div class="card medium">
+      <div class="label">Medium</div>
+      <div class="value">{{ data.counts.Medium }}</div>
+    </div>
+    <div class="card low">
+      <div class="label">Low</div>
+      <div class="value">{{ data.counts.Low }}</div>
+    </div>
+    <div class="card info">
+      <div class="label">Info</div>
+      <div class="value">{{ data.counts.Info }}</div>
+    </div>
+  </div>
+
+  <!-- Findings Overview Table — already sorted by severity in _result_to_dict -->
+  <h2>Findings Overview</h2>
+  {% if data.findings %}
+  <table class="findings-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Title</th>
+        <th style="text-align:right;">Affected</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in data.findings %}
+      <tr>
+        <td><a href="#finding-{{ f._idx }}" style="font-family:monospace;font-size:12px;">{{ f.id }}</a></td>
+        <td><span class="badge badge-{{ f.severity }}">{{ f.severity }}</span></td>
+        <td>{{ f.title }}</td>
+        <td style="text-align:right;color:var(--muted);">{{ f.affected_count if f.affected_count else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--low);">No findings — domain appears clean.</p>
+  {% endif %}
+
+  <!-- Detailed Findings grouped by severity -->
+  <h2>Detailed Findings</h2>
+
+  {% set severities = ['Critical', 'High', 'Medium', 'Low', 'Info'] %}
+  {% set sev_colors = {'Critical': 'var(--critical)', 'High': 'var(--high)', 'Medium': 'var(--medium)', 'Low': 'var(--low)', 'Info': 'var(--info)'} %}
+
+  {% for sev in severities %}
+    {% set sev_findings = data.findings | selectattr('severity', 'equalto', sev) | list %}
+    {% if sev_findings %}
+    <div class="sev-group-heading">
+      <span class="badge badge-{{ sev }}">{{ sev }}</span>
+      <span style="color:var(--muted);font-size:12px;font-weight:400;">{{ sev_findings | length }} finding(s)</span>
+    </div>
+    {% for f in sev_findings %}
+    <div class="finding-card" id="finding-{{ f._idx }}">
+      <div class="finding-card-header">
+        <span class="finding-id">{{ f.id }}</span>
+        <span class="finding-title">{{ f.title }}</span>
+        <span class="badge badge-{{ f.severity }}">{{ f.severity }}</span>
+      </div>
+      <div class="finding-body">
+        <p>{{ f.description }}</p>
+
+        {% if f.affected_objects %}
+        <div class="section-label">Affected Objects ({{ f.affected_count }})</div>
+        <ul class="affected-list">
+          {% for obj in f.affected_objects[:30] %}
+          <li>{{ obj }}</li>
+          {% endfor %}
+          {% if f.affected_count > 30 %}
+          <li style="color:var(--muted);font-style:italic;">… and {{ f.affected_count - 30 }} more</li>
+          {% endif %}
+        </ul>
+        {% endif %}
+
+        {% if f.remediation %}
+        <div class="section-label">Remediation</div>
+        <div class="remediation">{{ f.remediation }}</div>
+        {% endif %}
+
+        {% if f.remediation_ps %}
+        <div class="section-label">PowerShell</div>
+        <pre class="ps-code">{{ f.remediation_ps }}</pre>
+        {% endif %}
+
+        {% if f.references %}
+        <div class="section-label">References</div>
+        <div class="refs">
+          {% for ref in f.references %}
+            {% if ref.startswith('http') %}
+            <a href="{{ ref }}" target="_blank" rel="noopener">{{ ref }}</a><br>
+            {% else %}
+            <span>{{ ref }}</span><br>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  <!-- Errors -->
+  {% if data.errors %}
+  <h2>Scan Errors</h2>
+  {% for err in data.errors %}
+  <p style="color:var(--high);font-family:monospace;font-size:12px;margin-bottom:6px;">• {{ err }}</p>
+  {% endfor %}
+  {% endif %}
+
+</div>
+
+<footer>
+  ADShield &mdash; generated {{ generated_at }}
+</footer>
+
+</body>
+</html>
